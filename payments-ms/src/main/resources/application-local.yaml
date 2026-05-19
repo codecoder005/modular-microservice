@@ -57,12 +57,16 @@ spring:
 ## Spring Boot actuator endpoints
 management:
   endpoint:
+    chaosmonkey:
+      access: unrestricted
+    chaosmonkeyjmx:
+      access: unrestricted
+    circuitbreakers:
+      enabled: true
     health:
       show-components: always
       show-details: always
       access: unrestricted
-    circuitbreakers:
-      enabled: true
     metrics:
       access: unrestricted
     prometheus:
@@ -78,17 +82,27 @@ management:
     metrics:
       export:
         enabled: true
+  otlp:
+    metrics:
+      export:
+        url: http://localhost:4318/v1/metrics
+  httpexchanges:
+    recording:
+      enabled: true
   tracing:
-    enabled: true
-    propagation:
-      type: w3c
     sampling:
       probability: 1.0
-  otlp:
-    tracing:
-      endpoint: http://localhost:4318/v1/traces
-      export:
+    propagation:
+      type: w3c
+    export:
+      otlp:
         enabled: true
+      enabled: true
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
 
 
 logging:

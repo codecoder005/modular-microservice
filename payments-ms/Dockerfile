@@ -1,5 +1,5 @@
-# Use official OpenJDK 21 image
-FROM amazoncorretto:21.0.9
+# Use official OpenJDK 25 image
+FROM amazoncorretto:25.0.2
 
 # Create app directory
 WORKDIR /app
